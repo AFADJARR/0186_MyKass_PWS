@@ -5,6 +5,8 @@ const authRoutes = require("./routes/authRoutes");
 const kategoriRoutes = require("./routes/kategoriRoutes");
 const iuranRoutes = require("./routes/iuranRoutes");
 const pembayaranRoutes = require("./routes/pembayaranRoutes");
+const pengeluaranRoutes = require("./routes/pengeluaranRoutes");
+const ringkasanRoutes = require("./routes/ringkasanRoutes");
 const app = express();
 
 app.use(cors());
@@ -13,6 +15,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/iuran", iuranRoutes);
 app.use("/api/kategori", kategoriRoutes);
 app.use("/api/pembayaran", pembayaranRoutes);
+app.use("/api/pengeluaran", pengeluaranRoutes);
+app.use("/api/ringkasan", ringkasanRoutes);
 app.get("/api/ping", (req, res) => res.json({ pesan: "pong" }));
 app.use((req, res) =>
   res.status(404).json({ pesan: "Endpoint tidak ditemukan" }),
