@@ -8,6 +8,7 @@ const {
   Pembayaran,
 } = require("../models");
 const { buatAccessToken, buatRefreshToken } = require("../utils/token");
+const buatAnggota = require("../utils/buatAnggota");
 
 async function terbitkanToken(user) {
   const accessToken = buatAccessToken(user);
