@@ -3,12 +3,13 @@ const cors = require("cors");
 const errorHandler = require("./middlewares/errorHandler");
 const authRoutes = require("./routes/authRoutes");
 const kategoriRoutes = require("./routes/kategoriRoutes");
-
+const iuranRoutes = require("./routes/iuranRoutes");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/iuran", iuranRoutes);
 app.use("/api/kategori", kategoriRoutes);
 app.get("/api/ping", (req, res) => res.json({ pesan: "pong" }));
 app.use((req, res) =>
