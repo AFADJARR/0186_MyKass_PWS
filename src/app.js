@@ -8,6 +8,8 @@ const pembayaranRoutes = require("./routes/pembayaranRoutes");
 const pengeluaranRoutes = require("./routes/pengeluaranRoutes");
 const ringkasanRoutes = require("./routes/ringkasanRoutes");
 const anggotaRoutes = require("./routes/anggotaRoutes");
+const swaggerUi = require("swagger-ui-express");
+const swaggerDocument = require("./docs/swagger");
 const app = express();
 
 app.use(cors());
@@ -20,6 +22,7 @@ app.use("/api/pengeluaran", pengeluaranRoutes);
 app.use("/api/ringkasan", ringkasanRoutes);
 app.use("/api/anggota", anggotaRoutes);
 app.get("/api/ping", (req, res) => res.json({ pesan: "pong" }));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.use((req, res) =>
   res.status(404).json({ pesan: "Endpoint tidak ditemukan" }),
 );
