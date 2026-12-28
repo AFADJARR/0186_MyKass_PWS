@@ -22,6 +22,7 @@ app.use("/api/pengeluaran", pengeluaranRoutes);
 app.use("/api/ringkasan", ringkasanRoutes);
 app.use("/api/anggota", anggotaRoutes);
 app.get("/api/ping", (req, res) => res.json({ pesan: "pong" }));
+app.get("/", (req, res) => res.redirect("/api-docs"));
 app.get("/api-docs", (req, res) => res.send(halamanDocs));
 app.use((req, res) =>
   res.status(404).json({ pesan: "Endpoint tidak ditemukan" }),
