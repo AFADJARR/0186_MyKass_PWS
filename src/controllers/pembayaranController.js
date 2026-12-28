@@ -137,6 +137,7 @@ module.exports = {
   daftar,
   detail,
   tambah,
+  ubah,
   unggahBukti,
   verifikasi,
   tunai,
