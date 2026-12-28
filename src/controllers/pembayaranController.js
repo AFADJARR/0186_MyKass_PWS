@@ -117,6 +117,22 @@ async function hapus(req, res) {
   res.json({ pesan: "Tagihan berhasil dihapus" });
 }
 
+async function ubah(req, res) {
+  const data = await cari(req);
+  if (!data) return gagal(res, 404, "Tagihan tidak ditemukan");
+  if (data.status !== "belum")
+    return gagal(res, 409, "Hanya tagihan berstatus belum yang bisa diubah");
+  const { id_users, id_iuran } = req.body || {};
+  if (!idValid(id_users) || !idValid(id_iuran))
+    return gagal(res, 400, "id_users dan id_iuran wajib diisi");
+  const anggota = await User.findOne({ where: { id_users, peran: "Anggota" } });
+  const iuran = await Iuran.findByPk(id_iuran);
+  if (!anggota || !iuran)
+    return gagal(res, 404, "Anggota atau iuran tidak ditemukan");
+  await data.update({ id_users, id_iuran });
+  res.json(await data.reload());
+}
+
 module.exports = {
   daftar,
   detail,
