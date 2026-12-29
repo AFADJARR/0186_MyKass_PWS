@@ -80,10 +80,3 @@ Pencarian memakai `?search=`. Format error: `{ "pesan": "..." }`
 - Kategori yang dipakai tidak bisa dihapus. Anggota, iuran, dan tagihan dengan status lunas tidak bisa dihapus.
 - Nominal iuran tidak bisa diubah jika sudah ada yang lunas.
 
-## ERD
-
-![ERD MyKass](docs/erd.png)
-
-## Use Case
-
-![Use Case MyKass](docs/usecase.png)
