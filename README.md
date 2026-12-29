@@ -3,7 +3,7 @@
 Backend pencatatan kas kelas: iuran, pembayaran, pengeluaran, dan saldo. Final project mata kuliah Pengembangan Web Service.
 
 - **Nama:** Fadjar
-- **NIM:** (isi NIM lengkap)
+- **NIM:** 20240140186
 - **Kampus:** Teknologi Informasi, Universitas Muhammadiyah Yogyakarta
 
 ## Link
